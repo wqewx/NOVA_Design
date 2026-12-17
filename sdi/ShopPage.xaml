@@ -1,0 +1,50 @@
+﻿<Page x:Class="SDIproject.ShopPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Магазин персонажей">
+    <Grid Background="#FFF9D6" Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="МАГАЗИН ПЕРСОНАЖЕЙ" FontSize="28" FontWeight="Bold" Foreground="#332B00" VerticalAlignment="Center"/>
+        <UniformGrid Grid.Row="1" Columns="3" VerticalAlignment="Top">
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Border Background="#FFE0D3" Height="145" CornerRadius="3">
+                        <TextBlock Text="Д" FontSize="72" FontWeight="Bold" Foreground="#A62F00" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Дракон" FontSize="23" FontWeight="Bold" Margin="0,15,0,8" Foreground="#332B00"/>
+                    <TextBlock Text="Сила: 100" FontSize="16" Margin="0,3"/>
+                    <TextBlock Text="Защита: 95" FontSize="16" Margin="0,3"/>
+                    <TextBlock Text="Цена: 5000 монет" FontSize="16" Margin="0,3"/>
+                    <Button Content="Купить" Margin="0,18,0,0" Padding="10" Background="#FF4900" Foreground="White" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Border Background="#D9F3E7" Height="145" CornerRadius="3">
+                        <TextBlock Text="Э" FontSize="72" FontWeight="Bold" Foreground="#007241" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Эльф" FontSize="23" FontWeight="Bold" Margin="0,15,0,8" Foreground="#332B00"/>
+                    <TextBlock Text="Сила: 85" FontSize="16" Margin="0,3"/>
+                    <TextBlock Text="Защита: 70" FontSize="16" Margin="0,3"/>
+                    <TextBlock Text="Цена: 3000 монет" FontSize="16" Margin="0,3"/>
+                    <Button Content="Купить" Margin="0,18,0,0" Padding="10" Background="#FF4900" Foreground="White" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Border Background="#E9D9FF" Height="145" CornerRadius="3">
+                        <TextBlock Text="В" FontSize="72" FontWeight="Bold" Foreground="#530FAD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Вампир" FontSize="23" FontWeight="Bold" Margin="0,15,0,8" Foreground="#332B00"/>
+                    <TextBlock Text="Сила: 90" FontSize="16" Margin="0,3"/>
+                    <TextBlock Text="Защита: 80" FontSize="16" Margin="0,3"/>
+                    <TextBlock Text="Цена: 4000 монет" FontSize="16" Margin="0,3"/>
+                    <Button Content="Купить" Margin="0,18,0,0" Padding="10" Background="#FF4900" Foreground="White" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </Grid>
+</Page>

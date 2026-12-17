@@ -1,0 +1,156 @@
+<Window x:Class="NOVA_Design.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="NOVA — Desktop" Height="760" Width="1180"
+        MinHeight="680" MinWidth="1000" WindowStartupLocation="CenterScreen"
+        Background="#171A20" Foreground="#F2F5F8" FontFamily="Segoe UI">
+    <Grid Background="#171A20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="225"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#1E242D" BorderBrush="#303844" BorderThickness="0,0,1,0">
+            <DockPanel Margin="18,22">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="4,2,0,34">
+                        <Border Width="34" Height="34" CornerRadius="11" Background="#8CCBEB">
+                            <materialDesign:PackIcon Kind="HexagonSlice6" Width="20" Height="20" Foreground="#17232D"
+                                                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="NOVA" FontSize="17" FontWeight="SemiBold"/>
+                            <TextBlock Text="DESKTOP SPACE" FontSize="9" Foreground="#8E9AA8"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="МЕНЮ" FontSize="10" FontWeight="SemiBold" Foreground="#768291" Margin="10,0,0,9"/>
+                    <Button x:Name="HomeNav" Click="HomeNav_Click" Style="{StaticResource NavButton}" Tag="Home">
+                        <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="ViewDashboardOutline" Style="{StaticResource NavIcon}"/><TextBlock Text="Главная"/></StackPanel>
+                    </Button>
+                    <Button x:Name="FilesNav" Click="FilesNav_Click" Style="{StaticResource NavButton}" Tag="Files">
+                        <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="FolderOutline" Style="{StaticResource NavIcon}"/><TextBlock Text="Мои файлы"/></StackPanel>
+                    </Button>
+                    <Button x:Name="FavoritesNav" Click="FavoritesNav_Click" Style="{StaticResource NavButton}" Tag="Favorites">
+                        <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="StarOutline" Style="{StaticResource NavIcon}"/><TextBlock Text="Избранное"/></StackPanel>
+                    </Button>
+                    <Button x:Name="NotificationsNav" Click="NotificationsNav_Click" Style="{StaticResource NavButton}" Tag="Notifications">
+                        <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="BellOutline" Style="{StaticResource NavIcon}"/><TextBlock Text="Уведомления"/></StackPanel>
+                    </Button>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Border Background="#252D37" CornerRadius="12" Padding="12" Margin="0,0,0,16">
+                        <StackPanel><TextBlock Text="Нужна помощь?" FontSize="12" FontWeight="SemiBold"/>
+                            <TextBlock Text="Загляни в центр поддержки." FontSize="10" Foreground="#929BA8" Margin="0,5,0,10"/>
+                            <TextBlock Text="Открыть справку  →" FontSize="11" Foreground="#A8DDF5"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="SettingsNav" Click="SettingsNav_Click" Style="{StaticResource NavButton}">
+                        <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="CogOutline" Style="{StaticResource NavIcon}"/><TextBlock Text="Настройки"/></StackPanel>
+                    </Button>
+                    <Border BorderBrush="#343D49" BorderThickness="0,1,0,0" Padding="2,15,2,0" Margin="0,13,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" CornerRadius="17" Background="#3A5667"><TextBlock Text="N" FontWeight="SemiBold" Foreground="#D8F1FF" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="Пользователь" FontSize="12" FontWeight="SemiBold"/><TextBlock Text="Личный профиль" FontSize="10" Foreground="#8994A2"/></StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="30,25,30,26">
+            <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions>
+                <TextBlock Text="NOVA / WORKSPACE" Foreground="#929BA8" FontSize="11" VerticalAlignment="Center"/>
+                <Border Grid.Column="1" Background="#242B34" CornerRadius="10" Padding="10,7" Margin="0,0,12,0">
+                    <DockPanel><materialDesign:PackIcon Kind="Magnify" Foreground="#8995A3" Width="18" Height="18" Margin="0,0,8,0"/><TextBlock Text="Поиск..." Foreground="#8995A3" FontSize="12" VerticalAlignment="Center"/></DockPanel>
+                </Border>
+                <Border Grid.Column="2" Background="#242B34" CornerRadius="10"><materialDesign:PackIcon Kind="BellOutline" Width="19" Height="19" Foreground="#B6C0CB" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            </Grid>
+
+            <ScrollViewer x:Name="HomePage" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <StackPanel Margin="0,26,0,23"><TextBlock Text="Добро пожаловать!" FontSize="27" FontWeight="SemiBold"/><TextBlock Text="Всё важное — в одном месте." FontSize="13" Foreground="#929BA8" Margin="0,7,0,0"/></StackPanel>
+                    <UniformGrid Columns="3" Margin="0,0,0,20">
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,10,0"><StackPanel><Border Width="36" Height="36" Background="#2D4554" CornerRadius="10" HorizontalAlignment="Left"><materialDesign:PackIcon Kind="FolderMultipleOutline" Width="20" Height="20" Foreground="#A8DDF5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="Файлы" Foreground="#929BA8" FontSize="12" Margin="0,15,0,5"/><TextBlock Text="24" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="В вашем пространстве" Foreground="#7F8A98" FontSize="10" Margin="0,5,0,0"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardStyle}" Margin="5,0"><StackPanel><Border Width="36" Height="36" Background="#3B3B50" CornerRadius="10" HorizontalAlignment="Left"><materialDesign:PackIcon Kind="StarOutline" Width="20" Height="20" Foreground="#C5B9F2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="Избранное" Foreground="#929BA8" FontSize="12" Margin="0,15,0,5"/><TextBlock Text="08" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="Сохранённые элементы" Foreground="#7F8A98" FontSize="10" Margin="0,5,0,0"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardStyle}" Margin="10,0,0,0"><StackPanel><Border Width="36" Height="36" Background="#4A4031" CornerRadius="10" HorizontalAlignment="Left"><materialDesign:PackIcon Kind="BellOutline" Width="20" Height="20" Foreground="#E8C994" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="Уведомления" Foreground="#929BA8" FontSize="12" Margin="0,15,0,5"/><TextBlock Text="03" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="Непрочитанные" Foreground="#7F8A98" FontSize="10" Margin="0,5,0,0"/></StackPanel></Border>
+                    </UniformGrid>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="0.85*"/></Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,10,0"><StackPanel><TextBlock Text="Недавние файлы" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                            <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Border Background="#35495A" CornerRadius="9" Width="34" Height="34"><materialDesign:PackIcon Kind="FileDocumentOutline" Foreground="#B5DFF4" Width="19" Height="19" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="Рабочие материалы" FontSize="12"/><TextBlock Text="Документы · 2,4 МБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="Сегодня" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                            <Separator Background="#343D48" Margin="0,9"/><Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Border Background="#49405A" CornerRadius="9" Width="34" Height="34"><materialDesign:PackIcon Kind="ImageOutline" Foreground="#D0C2F3" Width="19" Height="19" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="Подборка изображений" FontSize="12"/><TextBlock Text="Изображения · 8,1 МБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="Вчера" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                            <Separator Background="#343D48" Margin="0,9"/><Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Border Background="#4B4434" CornerRadius="9" Width="34" Height="34"><materialDesign:PackIcon Kind="FileTableOutline" Foreground="#E7D29C" Width="19" Height="19" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Text="Список задач" FontSize="12"/><TextBlock Text="Таблицы · 640 КБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="15 дек." FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                        </StackPanel></Border>
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="10,0,0,0"><StackPanel><TextBlock Text="Быстрый доступ" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,17"/><Border Background="#293542" CornerRadius="11" Padding="12" Margin="0,0,0,9"><StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="FolderPlusOutline" Foreground="#A8DDF5" Width="21" Height="21"/><TextBlock Text="Новая папка" FontSize="12" Margin="11,2,0,0"/></StackPanel></Border><Border Background="#293542" CornerRadius="11" Padding="12" Margin="0,0,0,9"><StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="CloudUploadOutline" Foreground="#A8DDF5" Width="21" Height="21"/><TextBlock Text="Загрузить файл" FontSize="12" Margin="11,2,0,0"/></StackPanel></Border><Border Background="#293542" CornerRadius="11" Padding="12"><StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="CogOutline" Foreground="#A8DDF5" Width="21" Height="21"/><TextBlock Text="Параметры" FontSize="12" Margin="11,2,0,0"/></StackPanel></Border></StackPanel></Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="FilesPage" Grid.Row="1" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Мои файлы" FontSize="27" FontWeight="SemiBold" Margin="0,26,0,5"/>
+                    <TextBlock Text="Все материалы в одном пространстве." Foreground="#929BA8" Margin="0,0,0,22"/>
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,15"><TextBlock Text="Недавние и доступные файлы" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="24 элемента" Foreground="#929BA8" HorizontalAlignment="Right" FontSize="11"/></Grid>
+                            <Grid Margin="0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions><materialDesign:PackIcon Kind="FilePdfBox" Foreground="#E59B9B" Width="26" Height="26"/><StackPanel Grid.Column="1"><TextBlock Text="Руководство пользователя.pdf" FontSize="12"/><TextBlock Text="PDF-документ · 1,8 МБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="17 дек. 2026" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="Документы" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                            <Separator Background="#343D48" Margin="0,9"/>
+                            <Grid Margin="0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions><materialDesign:PackIcon Kind="FileImageOutline" Foreground="#BFA9EF" Width="26" Height="26"/><StackPanel Grid.Column="1"><TextBlock Text="Обложка проекта.png" FontSize="12"/><TextBlock Text="Изображение · 840 КБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="16 дек. 2026" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="Изображения" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                            <Separator Background="#343D48" Margin="0,9"/>
+                            <Grid Margin="0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions><materialDesign:PackIcon Kind="FileExcelOutline" Foreground="#8ECBAA" Width="26" Height="26"/><StackPanel Grid.Column="1"><TextBlock Text="Список задач.xlsx" FontSize="12"/><TextBlock Text="Таблица · 640 КБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="15 дек. 2026" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="Таблицы" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                            <Separator Background="#343D48" Margin="0,9"/>
+                            <Grid Margin="0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions><materialDesign:PackIcon Kind="FileWordOutline" Foreground="#8FBCEB" Width="26" Height="26"/><StackPanel Grid.Column="1"><TextBlock Text="Рабочие материалы.docx" FontSize="12"/><TextBlock Text="Документ · 2,4 МБ" FontSize="10" Foreground="#8994A2"/></StackPanel><TextBlock Grid.Column="2" Text="14 дек. 2026" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="Документы" FontSize="10" Foreground="#8994A2" VerticalAlignment="Center"/></Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="FavoritesPage" Grid.Row="1" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Избранное" FontSize="27" FontWeight="SemiBold" Margin="0,26,0,5"/>
+                    <TextBlock Text="Быстрый доступ к важным материалам." Foreground="#929BA8" Margin="0,0,0,22"/>
+                    <UniformGrid Columns="2">
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,10,10"><StackPanel><materialDesign:PackIcon Kind="Star" Foreground="#D6C08A" Width="22" Height="22"/><TextBlock Text="Рабочие материалы" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,4"/><TextBlock Text="Документ · Изменён сегодня" Foreground="#929BA8" FontSize="11"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardStyle}" Margin="5,0,0,10"><StackPanel><materialDesign:PackIcon Kind="Star" Foreground="#D6C08A" Width="22" Height="22"/><TextBlock Text="Подборка изображений" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,4"/><TextBlock Text="Папка · Изменена вчера" Foreground="#929BA8" FontSize="11"/></StackPanel></Border>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,10,0"><StackPanel><materialDesign:PackIcon Kind="Star" Foreground="#D6C08A" Width="22" Height="22"/><TextBlock Text="Список задач" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,4"/><TextBlock Text="Таблица · 15 декабря" Foreground="#929BA8" FontSize="11"/></StackPanel></Border>
+                    </UniformGrid>
+                </StackPanel>
+            </ScrollViewer>
+
+
+            <ScrollViewer x:Name="NotificationsPage" Grid.Row="1" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Уведомления" FontSize="27" FontWeight="SemiBold" Margin="0,26,0,5"/>
+                    <TextBlock Text="Последние события и обновления." Foreground="#929BA8" Margin="0,0,0,22"/>
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#2D4554" CornerRadius="10" Width="34" Height="34"><materialDesign:PackIcon Kind="CloudCheckOutline" Foreground="#A8DDF5" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1"><TextBlock Text="Синхронизация завершена" FontSize="13" FontWeight="SemiBold"/><TextBlock Text="Все файлы успешно обновлены." FontSize="11" Foreground="#929BA8" Margin="0,4,0,0"/><TextBlock Text="Сегодня, 14:32" FontSize="10" Foreground="#718090" Margin="0,5,0,0"/></StackPanel></Grid>
+                            <Separator Background="#343D48" Margin="0,13"/>
+                            <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#4A4031" CornerRadius="10" Width="34" Height="34"><materialDesign:PackIcon Kind="InformationOutline" Foreground="#E8C994" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1"><TextBlock Text="Доступно обновление" FontSize="13" FontWeight="SemiBold"/><TextBlock Text="Для NOVA подготовлена новая версия." FontSize="11" Foreground="#929BA8" Margin="0,4,0,0"/><TextBlock Text="Сегодня, 10:15" FontSize="10" Foreground="#718090" Margin="0,5,0,0"/></StackPanel></Grid>
+                            <Separator Background="#343D48" Margin="0,13"/>
+                            <Grid Margin="0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#3B3B50" CornerRadius="10" Width="34" Height="34"><materialDesign:PackIcon Kind="StarOutline" Foreground="#C5B9F2" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1"><TextBlock Text="Добро пожаловать в NOVA" FontSize="13" FontWeight="SemiBold"/><TextBlock Text="Настройте пространство под себя." FontSize="11" Foreground="#929BA8" Margin="0,4,0,0"/><TextBlock Text="Вчера, 18:20" FontSize="10" Foreground="#718090" Margin="0,5,0,0"/></StackPanel></Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+
+            <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Настройки" FontSize="27" FontWeight="SemiBold" Margin="0,26,0,5"/>
+                    <TextBlock Text="Внешний вид и параметры приложения." Foreground="#929BA8" Margin="0,0,0,22"/>
+                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                        <StackPanel><TextBlock Text="Внешний вид" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                            <Grid Margin="0,5"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Тема приложения" FontSize="12"/><TextBlock Text="Тёмное оформление интерфейса" FontSize="10" Foreground="#929BA8" Margin="0,4,0,0"/></StackPanel><TextBlock Grid.Column="1" Text="Тёмная" Foreground="#A8DDF5" FontSize="11" VerticalAlignment="Center"/></Grid>
+                            <Separator Background="#343D48" Margin="0,14"/>
+                            <Grid Margin="0,5"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Цвет акцента" FontSize="12"/><TextBlock Text="Основной цвет элементов" FontSize="10" Foreground="#929BA8" Margin="0,4,0,0"/></StackPanel><StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Border Background="#8CCBEB" Width="18" Height="18" CornerRadius="9" Margin="0,0,6,0"/><TextBlock Text="Голубой" Foreground="#A8DDF5" FontSize="11"/></StackPanel></Grid>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardStyle}"><StackPanel><TextBlock Text="О приложении" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,14"/><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Версия" FontSize="12" Foreground="#929BA8"/><TextBlock Grid.Column="1" Text="1.0.0" FontSize="12"/></Grid><Separator Background="#343D48" Margin="0,12"/><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Интерфейс" FontSize="12" Foreground="#929BA8"/><TextBlock Grid.Column="1" Text="NOVA Desktop" FontSize="12"/></Grid></StackPanel></Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
